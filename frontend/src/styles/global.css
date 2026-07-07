@@ -1,0 +1,151 @@
+/* =========================================================================
+   Trailhead — design tokens
+   Palette: "Midnight Transit" — deep indigo-navy chrome that steps back so
+   OSM tiles stay the hero, with a signal-amber accent for live/action state
+   and a teal accent reserved for the route line + success states.
+   Type: Space Grotesk (display, geometric) / Inter (UI + body) /
+         JetBrains Mono (coordinates, speed, timestamps — anything that is data)
+   ========================================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  /* ---- color: dark (default) ---- */
+  --ink: #0e1420;
+  --surface: #121a2b;
+  --surface-2: #1a2438;
+  --surface-glass: rgba(18, 26, 43, 0.72);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --text-primary: #eef1f7;
+  --text-secondary: #9aa5bd;
+  --text-muted: #616d87;
+
+  --accent: #ff6a3d; /* signal amber-orange — CTAs, live status, driver marker */
+  --accent-strong: #ff4f1f;
+  --route: #29d3a2; /* teal — route line, success, arrival */
+  --route-soft: rgba(41, 211, 162, 0.25);
+  --danger: #ff5470;
+  --warning: #ffc75f;
+
+  /* ---- type ---- */
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", monospace;
+
+  /* ---- layout ---- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-float: 0 8px 30px rgba(6, 10, 20, 0.45);
+  --shadow-soft: 0 2px 12px rgba(6, 10, 20, 0.3);
+  --gap: 12px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+[data-map-theme="light"] {
+  --ink: #f5f6f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f7;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border-glass: rgba(15, 20, 30, 0.08);
+  --text-primary: #131a27;
+  --text-secondary: #4c5670;
+  --text-muted: #838da3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-glass);
+  border-radius: 4px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}
+
+.glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-float);
+}
+
+/* pulsing "live" dot used across driver markers / status chips */
+.pulse-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.35;
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after {
+    animation: none;
+    opacity: 0.2;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Leaflet overrides so the chrome matches the token system */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: var(--surface-2);
+  font-family: var(--font-body);
+}
+.leaflet-control-zoom,
+.leaflet-control-attribution {
+  display: none !important;
+}
